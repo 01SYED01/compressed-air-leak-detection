@@ -173,7 +173,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input id="searchInput" type="text" oninput="applyFilters()"
-            placeholder="Search Tag No, Machine, Remarks..."
+            placeholder="Search Tag No, Machine, Location..."
             class="w-full pl-9 pr-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
         </div>
 
@@ -247,7 +247,7 @@
               <th class="py-3 px-4">Status</th>
               <th class="py-3 px-4">Target Date</th>
               <th class="py-3 px-4">Fixed By</th>
-              <th class="py-3 px-4">Remarks</th>
+              <th class="py-3 px-4">Location</th>
             </tr>
           </thead>
           <tbody id="leakTableBody" class="divide-y divide-slate-800/70">
@@ -433,7 +433,7 @@
         if (overdueOnly && !isOverdue) return false;
 
         if (q) {
-          const hay = [l.tagNo, l.department, l.machine, l.remarks, l.fixedBy, l.status]
+          const hay = [l.tagNo, l.department, l.machine, l.Location, l.fixedBy, l.status]
             .join(" ")
             .toLowerCase();
           if (!hay.includes(q)) return false;
@@ -581,7 +581,7 @@
             </td>
             <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${escapeHtml(l.targetDate || "-")}</td>
             <td class="py-3 px-4 text-slate-300 whitespace-nowrap">${escapeHtml(l.fixedBy || "-")}</td>
-            <td class="py-3 px-4 text-slate-400 max-w-xs truncate" title="${escapeHtml(l.remarks || "")}">${escapeHtml(l.remarks || "-")}</td>
+            <td class="py-3 px-4 text-slate-400 max-w-xs truncate" title="${escapeHtml(l.Location || "")}">${escapeHtml(l.Location || "-")}</td>
           </tr>
         `;
       }).join("");
@@ -769,7 +769,7 @@
       if (overdueOnly && !isOverdue) return false;
 
       if (q) {
-        const hay = [l.tagNo, l.department, l.machine, l.remarks, l.fixedBy, l.status]
+        const hay = [l.tagNo, l.department, l.machine, l.Location, l.fixedBy, l.status]
           .join(" ")
           .toLowerCase();
         if (!hay.includes(q)) return false;
@@ -963,7 +963,7 @@
           <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusBadge}">${escapeHtml(statusLabel)}</span></td>
           <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${escapeHtml(l.targetDate || "-")}</td>
           <td class="py-3 px-4 text-slate-300 whitespace-nowrap">${escapeHtml(l.fixedBy || "-")}</td>
-          <td class="py-3 px-4 text-slate-400 max-w-xs truncate" title="${escapeHtml(l.remarks || "")}">${escapeHtml(l.remarks || "-")}</td>
+          <td class="py-3 px-4 text-slate-400 max-w-xs truncate" title="${escapeHtml(l.Location || "")}">${escapeHtml(l.Location || "-")}</td>
         </tr>
       `;
     }).join("");
