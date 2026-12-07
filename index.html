@@ -433,7 +433,7 @@
         if (overdueOnly && !isOverdue) return false;
 
         if (q) {
-          const hay = [l.tagNo, l.department, l.machine, l.Remarks, l.fixedBy, l.status]
+          const hay = [l.tagNo, l.department, l.machine, l.remarks, l.fixedBy, l.status]
             .join(" ")
             .toLowerCase();
           if (!hay.includes(q)) return false;
@@ -581,7 +581,7 @@
             </td>
             <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${escapeHtml(l.targetDate || "-")}</td>
             <td class="py-3 px-4 text-slate-300 whitespace-nowrap">${escapeHtml(l.fixedBy || "-")}</td>
-            <td class="py-3 px-4 text-slate-400 max-w-xs truncate" title="${escapeHtml(l.Remarks || "")}">${escapeHtml(l.Remarks || "-")}</td>
+            <td class="py-3 px-4 text-slate-400 max-w-xs truncate" title="${escapeHtml(l.remarks || "")}">${escapeHtml(l.remarks || "-")}</td>
           </tr>
         `;
       }).join("");
@@ -769,7 +769,7 @@
       if (overdueOnly && !isOverdue) return false;
 
       if (q) {
-        const hay = [l.tagNo, l.department, l.machine, l.Remarks, l.fixedBy, l.status]
+        const hay = [l.tagNo, l.department, l.machine, l.remarks, l.fixedBy, l.status]
           .join(" ")
           .toLowerCase();
         if (!hay.includes(q)) return false;
@@ -963,7 +963,7 @@
           <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusBadge}">${escapeHtml(statusLabel)}</span></td>
           <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${escapeHtml(l.targetDate || "-")}</td>
           <td class="py-3 px-4 text-slate-300 whitespace-nowrap">${escapeHtml(l.fixedBy || "-")}</td>
-          <td class="py-3 px-4 text-slate-400 max-w-xs truncate" title="${escapeHtml(l.Remarks || "")}">${escapeHtml(l.Remarks || "-")}</td>
+          <td class="py-3 px-4 text-slate-400 max-w-xs truncate" title="${escapeHtml(l.remarks || "")}">${escapeHtml(l.remarks || "-")}</td>
         </tr>
       `;
     }).join("");
